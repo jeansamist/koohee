@@ -1,12 +1,11 @@
+use crate::http::handlers::{auth_handler, welcome_handler};
 use laravel::prelude::*;
 
-use crate::http::handlers::authentication;
-use crate::http::handlers::welcome;
-
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", welcome_handler::show);
     route.prefix("/auth").group(|route| {
-        route.get("sign-up", authentication::show);
+        route.inertia("sign-up", "Auth/SignUp");
+        route.post("sign-up", auth_handler::sign_up);
         route.inertia("sign-in", "Auth/SignIn");
         route.inertia("verify-email", "Auth/VerifyEmail");
         route.inertia("magic-link", "Auth/MagicLinkSent");
