@@ -16,7 +16,7 @@ export default function Workspace({ invitations = [] }: { invitations?: PendingI
     return (
         <>
             <Head title="Your workspace — Koohee" />
-            <AuthCard eyebrow={<StepIndicator step={3} />} title="Who will you be talking with?">
+            <AuthCard width="xl" eyebrow={<StepIndicator step={3} />} title="Who will you be talking with?">
                 {invitations.length > 0 ? (
                     <section className="flex flex-col gap-3 rounded-3xl bg-muted p-4">
                         <h2 className="flex items-center gap-2 text-sm font-medium">

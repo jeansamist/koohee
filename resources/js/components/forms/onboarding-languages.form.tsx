@@ -23,28 +23,31 @@ const OnboardingLanguagesForm = () => {
 
     return (
         <Form form={form}>
-            <FormField
-                name="speaks"
-                type="select"
-                label="I speak"
-                placeholder="Search a language"
-                options={languageOptions}
-            />
+            <div className="grid gap-7 md:grid-cols-2">
+                <FormField
+                    name="speaks"
+                    type="select"
+                    label="I speak"
+                    placeholder="Search a language"
+                    options={languageOptions}
+                />
 
-            <FormField
-                name="understands"
-                type="select"
-                multiple
-                label="I also understand"
-                description="We won't translate these unless you ask."
-                placeholder="Search a language"
-                // The language you speak is understood already.
-                options={languageOptions.filter((option) => option.value !== speaks)}
-            />
+                <FormField
+                    name="understands"
+                    type="select"
+                    multiple
+                    label="I also understand"
+                    description="We won't translate these unless you ask."
+                    placeholder="Search a language"
+                    // The language you speak is understood already.
+                    options={languageOptions.filter((option) => option.value !== speaks)}
+                />
+            </div>
 
             <FormField
                 name="listening"
                 type="choice"
+                columns={3}
                 label="How do you want to hear the others?"
                 options={listeningOptions}
             />
@@ -56,7 +59,7 @@ const OnboardingLanguagesForm = () => {
                 description="Others hear your translated words in a voice close to your own. You can turn this off at any time."
             />
 
-            <SubmitButton>Continue</SubmitButton>
+            <SubmitButton className="w-full sm:ml-auto sm:w-auto">Continue</SubmitButton>
         </Form>
     );
 };

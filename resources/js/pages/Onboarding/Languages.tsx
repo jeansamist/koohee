@@ -9,6 +9,7 @@ export default function Languages() {
         <>
             <Head title="Set up your languages — Koohee" />
             <AuthCard
+                width="xl"
                 eyebrow={<StepIndicator step={1} />}
                 title="Which language do you think in?"
                 description="Koohee translates what others say into this language, and what you say into theirs."

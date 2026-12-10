@@ -26,15 +26,16 @@ const OnboardingWorkspaceForm = () => {
             <FormField
                 name="kind"
                 type="choice"
+                columns={2}
                 label={<span className="sr-only">Workspace type</span>}
                 options={kindOptions}
             />
 
             {form.watch('kind') === 'team' ? (
-                <FormField name="name" label="Workspace name" placeholder="Acme Logistics" />
+                <FormField name="name" label="Workspace name" placeholder="Acme Logistics" className="sm:max-w-sm" />
             ) : null}
 
-            <SubmitButton>Open Koohee</SubmitButton>
+            <SubmitButton className="w-full sm:ml-auto sm:w-auto">Open Koohee</SubmitButton>
         </Form>
     );
 };

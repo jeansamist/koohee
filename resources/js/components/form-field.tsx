@@ -34,6 +34,8 @@ import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { useController, useFormContext, type ControllerRenderProps } from 'react-hook-form';
 
+const choiceColumns = { 1: undefined, 2: 'sm:grid-cols-2', 3: 'md:grid-cols-3' } as const;
+
 /** Every control `FormField` knows how to render. */
 type FormFieldType = 'text' | 'email' | 'password' | 'textarea' | 'checkbox' | 'switch' | 'otp' | 'select' | 'choice';
 
@@ -59,6 +61,8 @@ interface FormFieldProps {
     options?: FormFieldOption[];
     /** `select` only: pick several, shown as chips. */
     multiple?: boolean;
+    /** `choice` only: lay the options side by side from this many columns on wider screens. */
+    columns?: keyof typeof choiceColumns;
     /** `otp` only: how many characters the code has. */
     length?: number;
     /** Passed straight to the underlying `Input` (autocomplete, length…). */
@@ -82,6 +86,7 @@ const FormField = ({
     disabled,
     options = [],
     multiple,
+    columns = 1,
     length = 6,
     inputProps,
     children,
@@ -138,6 +143,7 @@ const FormField = ({
                     onValueChange={field.onChange}
                     disabled={field.disabled}
                     aria-invalid={invalid}
+                    className={choiceColumns[columns]}
                 >
                     {options.map((option) => (
                         <FieldLabel key={option.value} htmlFor={`${id}-${option.value}`}>
