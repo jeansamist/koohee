@@ -4,7 +4,7 @@ use crate::models::User;
 
 #[laravel::input]
 #[validate(anyone)]
-pub struct SignUp {
+pub struct SignUpValidator {
     #[validate(
         required.message("Tell us your name."),
         max_length(255).message("Keep it under 255 characters."),
