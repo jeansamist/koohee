@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: koohee-dev-postgres
+    environment:
+      POSTGRES_DB: koohee_dev
+      POSTGRES_USER: laravel_dev
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
