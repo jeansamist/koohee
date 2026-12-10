@@ -1,8 +1,7 @@
 import { Form } from '@/components/form';
 import { FormField } from '@/components/form-field';
 import { PasswordStrength } from '@/components/password-strength';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { SubmitButton } from '@/components/submit-button';
 import { useAppForm } from '@/hooks/use-app-form';
 import { submit } from '@/lib/submit';
 import { signUpSchema, type SignUpSchema } from '@/schemas/auth.schemas';
@@ -64,10 +63,7 @@ const SignUpForm = () => {
                 }
             />
 
-            <Button type="submit" size="lg" className="w-full" disabled={form.isSubmitting}>
-                {form.isSubmitting ? <Spinner /> : null}
-                Set up Koohee
-            </Button>
+            <SubmitButton>Set up Koohee</SubmitButton>
 
             <p className="text-center text-sm text-muted-foreground">
                 Already have an account?{' '}

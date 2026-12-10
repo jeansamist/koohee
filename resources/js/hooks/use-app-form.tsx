@@ -122,14 +122,23 @@ const useAppForm = <TValues extends FieldValues>({
     };
 };
 
-/** Lets `FormField` know whether it should render its own message. */
-const FormDisplayContext = createContext<FormErrorDisplay>('input');
+interface FormStatus {
+    display: FormErrorDisplay;
+    isSubmitting: boolean;
+}
 
-const FormDisplayProvider = ({ display, children }: { display: FormErrorDisplay; children: ReactNode }) => (
-    <FormDisplayContext.Provider value={display}>{children}</FormDisplayContext.Provider>
+/** What fields and buttons inside a `Form` need to know about it. */
+const FormStatusContext = createContext<FormStatus>({ display: 'input', isSubmitting: false });
+
+const FormStatusProvider = ({ status, children }: { status: FormStatus; children: ReactNode }) => (
+    <FormStatusContext.Provider value={status}>{children}</FormStatusContext.Provider>
 );
 
-const useFormDisplay = () => useContext(FormDisplayContext);
+/** Whether `FormField` should render its own message. */
+const useFormDisplay = () => useContext(FormStatusContext).display;
 
-export { FormDisplayProvider, useAppForm, useFormDisplay };
+/** True while the surrounding form submits — disable extra actions with it. */
+const useFormBusy = () => useContext(FormStatusContext).isSubmitting;
+
+export { FormStatusProvider, useAppForm, useFormBusy, useFormDisplay };
 export type { AppForm, FormErrorDisplay, UseAppFormOptions };

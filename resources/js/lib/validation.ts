@@ -21,7 +21,10 @@ const newPassword = () =>
             `${PASSWORD_MIN_LENGTH} characters minimum. You're at ${typeof issue.input === 'string' ? issue.input.length : 0}.`,
     });
 
+/** The 6-digit codes sent by email or shown by an authenticator app. */
+const code = () => z.string().regex(/^\d{6}$/, 'Enter the 6-digit code.');
+
 /** A checkbox the user must tick, typed as `boolean` so it can start unticked. */
 const accepted = (message: string) => z.boolean().refine((value) => value, message);
 
-export const rules = { name, email, newPassword, accepted };
+export const rules = { name, email, newPassword, code, accepted };

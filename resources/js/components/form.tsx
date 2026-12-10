@@ -7,8 +7,9 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { FieldError, FieldGroup } from '@/components/ui/field';
-import { FormDisplayProvider, type AppForm } from '@/hooks/use-app-form';
+import { RevealError } from '@/components/reveal';
+import { FieldGroup } from '@/components/ui/field';
+import { FormStatusProvider, type AppForm } from '@/hooks/use-app-form';
 import type { ReactNode } from 'react';
 import { FormProvider, type FieldValues } from 'react-hook-form';
 
@@ -22,8 +23,7 @@ interface FormProps<TValues extends FieldValues> {
 
 /**
  * Binds fields to a form and renders whatever the chosen `errorDisplay` needs:
- * the message line, or the alert. Buttons stay the caller's job — give one
- * `type="submit"`.
+ * the message line, or the alert. Put a `SubmitButton` inside.
  */
 const Form = <TValues extends FieldValues>({
     form,
@@ -32,15 +32,18 @@ const Form = <TValues extends FieldValues>({
     className,
 }: FormProps<TValues>) => (
     <FormProvider {...form}>
-        <FormDisplayProvider display={form.errorDisplay}>
-            <form onSubmit={form.submit} noValidate className={className}>
-                <FieldGroup>
-                    {children}
+        <FormStatusProvider status={{ display: form.errorDisplay, isSubmitting: form.isSubmitting }}>
+            <form onSubmit={form.submit} noValidate aria-busy={form.isSubmitting} className={className}>
+                {/* A disabled fieldset locks every input and button inside while the form submits. */}
+                <fieldset disabled={form.isSubmitting} className="contents">
+                    <FieldGroup>
+                        {children}
 
-                    {form.errorDisplay === 'message' && form.formError ? (
-                        <FieldError>{form.formError}</FieldError>
-                    ) : null}
-                </FieldGroup>
+                        {form.errorDisplay === 'message' ? (
+                            <RevealError message={form.formError ?? undefined} offset="-mt-7" />
+                        ) : null}
+                    </FieldGroup>
+                </fieldset>
             </form>
 
             <AlertDialog
@@ -57,7 +60,7 @@ const Form = <TValues extends FieldValues>({
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-        </FormDisplayProvider>
+        </FormStatusProvider>
     </FormProvider>
 );
 

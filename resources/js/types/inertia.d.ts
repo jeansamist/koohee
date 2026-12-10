@@ -6,6 +6,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             status: string | null;
+            /** Set after a sign-in from a device this account has not used before. */
+            newSignIn?: { device: string; city: string } | null;
         };
         flashDataType: {
             toast?: string;
