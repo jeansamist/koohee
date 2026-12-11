@@ -4,6 +4,7 @@ mod console;
 pub mod events;
 pub mod http;
 pub mod listeners;
+pub mod mail;
 pub mod models;
 pub mod repositories;
 pub mod routes;
@@ -11,5 +12,4 @@ pub mod routes;
 pub mod seeders;
 pub mod services;
 pub mod testing;
-
 pub use app::{configure, create};
