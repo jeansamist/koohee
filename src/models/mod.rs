@@ -1,3 +1,5 @@
+mod otp;
 mod user;
 
-pub use user::{User, UserFactory};
+pub use otp::Otp;
+pub use user::User;

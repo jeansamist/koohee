@@ -1,0 +1,6 @@
+<!-- resources/views/mail/otp_verification.html -->
+{% extends "laravel::mail.message" %} {% import "laravel::mail.components" as
+mail %} {% block content %}
+<h1>One time password</h1>
+<p>Use this 6 digits password to continue the verification : {{ code }}</p>
+{% endblock %}

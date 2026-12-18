@@ -6,10 +6,17 @@ use crate::models::User;
 #[validate(anyone)]
 pub struct SignUpValidator {
     #[validate(
-        required.message("Tell us your name."),
+        required.message("Tell us your first name."),
         max_length(255).message("Keep it under 255 characters."),
     )]
-    pub name: String,
+    pub first_name: String,
+
+    #[validate(
+        required.message("Tell us your last name."),
+        max_length(255).message("Keep it under 255 characters."),
+    )]
+    pub last_name: String,
+
     #[transform(lowercase)]
     #[validate(
         bail,

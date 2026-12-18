@@ -1,17 +1,13 @@
 pub mod transports;
 use laravel::mail::Mailable;
-// use laravel::prelude::*;
 
 #[derive(Mailable)]
-#[mail(subject = "Koohee - One time password", view = "mail.otp")]
-pub struct OtpVerification {
-    pub otp: u32,
+#[mail(subject = "Koohee - One time password", view = "mail.otp_verification")]
+pub struct OtpVerificationMail {
+    pub code: u32,
 }
-impl OtpVerification {
-    pub fn new(otp: u32) -> laravel::Result<Self> {
-        Ok(Self { otp })
+impl OtpVerificationMail {
+    pub fn new(code: u32) -> laravel::Result<Self> {
+        Ok(Self { code })
     }
-}
-pub fn hello() {
-    println!("Hello!")
 }
