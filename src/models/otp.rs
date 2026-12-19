@@ -4,7 +4,7 @@ use laravel::time::Timestamp;
 #[model(table = "otps")]
 pub struct Otp {
     pub id: u64,
-    pub code: u16,
+    pub code: u64,
     #[default]
     pub used: bool,
     pub used_at: Option<Timestamp>,
